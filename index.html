@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,65 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Jamielle Vaughn Tinio | ITE 105 Java Repository</title>
-
-/* ===== ACTIVITY BOXES ===== */
-
-.activity-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 18px;
-    margin: 18px 0 28px;
-}
-
-.activity-box {
-    display: block;
-    background: linear-gradient(135deg, #ffffff, var(--yellow-light));
-    border: 2px solid var(--border);
-    border-left: 6px solid var(--yellow);
-    border-radius: 16px;
-    padding: 20px;
-    color: var(--text-main);
-    text-decoration: none;
-    box-shadow: 0 5px 15px rgba(65,110,145,0.10);
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
-
-.activity-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(65,110,145,0.18);
-    border-left-color: var(--blue-dark);
-    color: var(--text-main);
-    text-decoration: none;
-}
-
-.activity-number {
-    display: inline-block;
-    background: var(--blue);
-    color: #315b83;
-    font-size: 13px;
-    font-weight: bold;
-    padding: 3px 12px;
-    border-radius: 20px;
-    margin-bottom: 8px;
-}
-
-.activity-box h4 {
-    margin: 0 0 6px;
-    color: var(--blue-dark);
-    font-size: 1.1rem;
-}
-
-.activity-box p {
-    margin: 0 0 10px;
-    font-size: 0.92rem;
-    color: var(--text-muted);
-}
-
-.activity-box .open {
-    font-size: 0.85rem;
-    font-weight: bold;
-    color: #d1a600;
-}
 
 <style>
 
@@ -331,6 +273,66 @@ tbody tr:hover {
     width: 70px;
 }
 
+/* ===== MIDTERM ACTIVITY BOXES ===== */
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 20px 0 28px;
+}
+
+.activity-box {
+    display: block;
+    background: linear-gradient(135deg, #ffffff, var(--yellow-light));
+    border: 2px solid var(--border);
+    border-left: 6px solid var(--yellow);
+    border-radius: 16px;
+    padding: 22px;
+    color: var(--text-main);
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(65,110,145,0.10);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.activity-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(65,110,145,0.18);
+    border-left-color: var(--blue-dark);
+    background: linear-gradient(135deg, #ffffff, #eaf5ff);
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.activity-number {
+    display: inline-block;
+    background: var(--blue);
+    color: #315b83;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.activity-box h4 {
+    margin: 0 0 8px;
+    color: var(--blue-dark);
+    font-size: 1.1rem;
+}
+
+.activity-box p {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.activity-box .open {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #d1a600;
+}
+
 /* ===== LINKS ===== */
 
 a {
@@ -418,6 +420,10 @@ a:hover {
     .badges img {
         height: 25px;
     }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 </style>
@@ -494,7 +500,7 @@ a:hover {
                 <tr>
                     <th>🗼 Traveling</th>
                     <th>🎧 Listening to Music</th>
-                    <th> 🍪 Baking </th>
+                    <th>🍪 Baking</th>
                 </tr>
             </thead>
 
@@ -512,9 +518,11 @@ a:hover {
 
     </section>
 
+    <!-- THINGS I LIKE -->
+
     <section class="section facts" id="facts">
 
-        <h2>🌻Things I like </h2>
+        <h2>🌻Things I like</h2>
 
         <ul>
 
@@ -565,59 +573,60 @@ a:hover {
         completed throughout the semester.
         </p>
 
-        <h3> MIDTERM ACTIVITIES</h3>
+        <!-- MIDTERM ACTIVITIES -->
 
-        <div class="table-wrapper">
+        <h3>MIDTERM ACTIVITIES</h3>
 
-        <table>
+        <div class="activity-grid">
 
-            <thead>
-                <tr>
-                    <th class="center-col">No.</th>
-                    <th>Laboratory Task</th>
-                    <th>Description / Topic</th>
-                </tr>
-            </thead>
+            <!-- ACTIVITY 1 -->
 
-            <tbody>
+            <a href="Midterm Task 1.pdf" class="activity-box">
 
-                <tr>
-                    <td class="center-col">01</td>
-                    <td><a href="Midterm Task 1.pdf">Midterm Lab Task #1</a></td>
-                    <td>.</td>
-                </tr>
+                <span class="activity-number">ACTIVITY 01</span>
 
-                <tr>
-                    <td class="center-col">02</td>
-                    <td><a href="https://github.com/tiniojamiellevaughn/OmgVon/blob/f3b7b5c44f1ebdbe8c46be52d5a3068b3ef319bd/Midterm%20Task%202.pdf">Midterm Lab Task #2</a></td>
-                    <td>.</td>
-                </tr>
+                <h4>Midterm Lab Task #1</h4>
 
-                <tr>
-                    <td class="center-col">03</td>
-                    <td><a href="YOUR_MIDTERM_TASK_3_LINK">Midterm Lab Task #3</a></td>
-                    <td>.</td>
-                </tr>
+                <p>View my first midterm laboratory activity.</p>
 
-                <tr>
-                    <td class="center-col">04</td>
-                    <td><a href="YOUR_MIDTERM_TASK_4_LINK">Midterm Lab Task #4</a></td>
-                    <td>.</td>
-                </tr>
+                <span class="open">Open Activity →</span>
 
-                <tr>
-                    <td class="center-col">05</td>
-                    <td><a href="YOUR_MIDTERM_TASK_5_LINK">Midterm Lab Task #5</a></td>
-                    <td>.</td>
-                </tr>
+            </a>
 
-            </tbody>
+            <!-- ACTIVITY 2 -->
 
-        </table>
+            <a href="Midterm Task 2.pdf"
+               class="activity-box">
+
+                <span class="activity-number">ACTIVITY 02</span>
+
+                <h4>Midterm Lab Task #2</h4>
+
+                <p>View my second midterm laboratory activity.</p>
+
+                <span class="open">Open Activity →</span>
+
+            </a>
+
+            <!-- ACTIVITY 3 -->
+
+            <a href="YOUR_MIDTERM_TASK_3_LINK" class="activity-box">
+
+                <span class="activity-number">ACTIVITY 03</span>
+
+                <h4>Midterm Lab Task #3</h4>
+
+                <p>View my third midterm laboratory activity.</p>
+
+                <span class="open">Open Activity →</span>
+
+            </a>
 
         </div>
 
-        <h3> FINAL ACTIVITIES</h3>
+        <!-- FINAL ACTIVITIES -->
+
+        <h3>FINAL ACTIVITIES</h3>
 
         <div class="table-wrapper">
 
