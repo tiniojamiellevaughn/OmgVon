@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,7 +182,7 @@ body::after {
     font-weight: 600;
 }
 
-/* EXTRA LARGE PROFILE PICTURE */
+/* PROFILE PICTURE */
 .profile-picture {
     position: absolute;
     top: 50%;
@@ -221,7 +222,7 @@ body::after {
     transform: scale(1.08);
 }
 
-/* DECORATIVE SECTION HEADINGS */
+/* SECTION HEADINGS */
 .section-heading {
     display: flex;
     align-items: center;
@@ -260,7 +261,88 @@ body::after {
     background: linear-gradient(90deg, var(--blue), var(--yellow));
 }
 
-/* ABOUT ME DESCRIPTION CARDS */
+/* GITHUB SECTION */
+.github-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.github-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 205px;
+    padding: 24px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #ffffff, #eaf6ff);
+    border: 2px solid var(--border);
+    border-left: 6px solid var(--blue);
+    color: var(--text-main);
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(65,110,145,0.10);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.github-box:nth-child(2) {
+    background: linear-gradient(135deg, #ffffff, var(--yellow-light));
+    border-left-color: var(--yellow);
+}
+
+.github-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(65,110,145,0.18);
+    background: linear-gradient(135deg, #ffffff, #eaf5ff);
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.github-label {
+    display: inline-block;
+    padding: 5px 13px;
+    margin-bottom: 13px;
+    border-radius: 20px;
+    background: var(--blue);
+    color: #315b83;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.github-box h3 {
+    margin: 0 0 8px;
+    color: var(--blue-dark);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.github-box p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+}
+
+.github-open {
+    margin-top: auto;
+    color: #c49a00;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+/* GITHUB FONT DESIGN */
+.github-title {
+    display: inline-block;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    background: linear-gradient(110deg, #315b83 10%, #4384b8 55%, #d1a600 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 3px 12px rgba(67,132,184,0.12);
+}
+
+/* ABOUT ME */
 .about-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -588,6 +670,10 @@ body::after {
         grid-template-columns: 1fr;
     }
 
+    .github-grid {
+        grid-template-columns: 1fr;
+    }
+
     .facts-list {
         grid-template-columns: 1fr;
     }
@@ -626,11 +712,47 @@ body::after {
 
     <!-- NAVIGATION -->
     <nav class="navbar">
+        <a href="#github">GitHub</a>
         <a href="#about">About Me</a>
         <a href="#facts">Things I like</a>
         <a href="#languages">Languages</a>
         <a href="#projects">Projects</a>
     </nav>
+
+    <!-- GITHUB -->
+    <section class="section" id="github">
+        <h2 class="section-heading">
+            <span class="heading-icon">🐙</span>
+            <span class="github-title">GitHub</span>
+            <span class="heading-line"></span>
+        </h2>
+
+        <div class="github-grid">
+
+            <a href="https://github.com/tiniojamiellevaughn"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="github-box">
+
+                <span class="github-label">MY PROFILE</span>
+                <h3>GitHub Overview</h3>
+                <p>Visit my GitHub profile to see my overview, activity, and the projects I have shared.</p>
+                <span class="github-open">View GitHub Profile →</span>
+            </a>
+
+            <a href="https://github.com/tiniojamiellevaughn/OmgVon"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="github-box">
+
+                <span class="github-label">MY REPOSITORY</span>
+                <h3>Java Repository</h3>
+                <p>Explore my repository and view the Java activities and files I have uploaded.</p>
+                <span class="github-open">View Repository →</span>
+            </a>
+
+        </div>
+    </section>
 
     <!-- ABOUT ME -->
     <section class="section" id="about">
