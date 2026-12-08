@@ -11,6 +11,7 @@
     --bg-card: #ffffff;
     --blue: #a9dcf7;
     --blue-dark: #4384b8;
+    --blue-deep: #315b83;
     --yellow: #ffe58a;
     --yellow-light: #fff8dc;
     --text-main: #263746;
@@ -63,13 +64,13 @@ body::after {
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: auto;
 }
 
 /* NAVIGATION */
 .navbar {
-    background: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.88);
     backdrop-filter: blur(10px);
     padding: 14px;
     border-radius: 30px;
@@ -93,13 +94,13 @@ body::after {
     transform: translateY(-3px);
 }
 
-/* SECTIONS */
+/* GENERAL SECTIONS */
 .section {
     position: relative;
-    background: rgba(255,255,255,0.94);
+    background: rgba(255,255,255,0.95);
     border: 1px solid rgba(255,255,255,0.95);
-    border-radius: 22px;
-    padding: 32px;
+    border-radius: 24px;
+    padding: 35px;
     margin-bottom: 28px;
     box-shadow: 0 8px 25px rgba(65,110,145,0.10);
     transition: transform 0.3s, box-shadow 0.3s;
@@ -114,9 +115,13 @@ body::after {
 /* HEADER */
 .hero {
     text-align: center;
-    padding: 75px 220px 65px 25px;
+    padding: 85px 290px 75px 35px;
     position: relative;
-    min-height: 270px;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     background: linear-gradient(135deg, #c8eaff, #eaf7ff, #fff0b8);
     border: 2px solid white;
     overflow: hidden;
@@ -127,7 +132,7 @@ body::after {
     position: absolute;
     top: 18px;
     left: 30px;
-    font-size: 35px;
+    font-size: 40px;
     color: white;
 }
 
@@ -136,38 +141,67 @@ body::after {
     position: absolute;
     bottom: 15px;
     right: 35px;
-    font-size: 45px;
+    font-size: 50px;
     color: #e8c54c;
 }
 
+/* NAME DESIGN */
 .hero h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    color: #315b83;
-    margin: 0 0 10px;
-    letter-spacing: 1px;
+    position: relative;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--blue-deep);
+    background: linear-gradient(120deg, #315b83, #4384b8, #d1a600);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 15px;
+    letter-spacing: 2px;
+    text-shadow: 0 3px 12px rgba(67,132,184,0.12);
+}
+
+.name-decoration {
+    display: block;
+    color: #d1a600;
+    font-size: 18px;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
 }
 
 .hero h3 {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    margin: 0 0 22px;
-    font-weight: 500;
+    display: inline-block;
+    font-size: 1.05rem;
+    color: var(--blue-deep);
+    background: rgba(255,255,255,0.65);
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 7px 20px;
+    margin: 0 0 20px;
+    font-weight: 600;
 }
 
-/* BIGGER PROFILE PICTURE */
+/* EXTRA LARGE PROFILE PICTURE */
 .profile-picture {
     position: absolute;
-    top: 25px;
-    right: 25px;
-    width: 190px;
-    height: 190px;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    width: 240px;
+    height: 240px;
     object-fit: cover;
     object-position: center;
     border-radius: 50%;
-    border: 6px solid white;
-    outline: 4px solid #ffe58a;
-    box-shadow: 0 6px 20px rgba(65,110,145,0.25);
+    border: 8px solid white;
+    outline: 5px solid var(--yellow);
+    box-shadow: 0 8px 25px rgba(65,110,145,0.28);
     z-index: 2;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.profile-picture:hover {
+    transform: translateY(-50%) scale(1.04);
+    box-shadow: 0 12px 30px rgba(65,110,145,0.35);
 }
 
 /* BADGES */
@@ -187,78 +221,241 @@ body::after {
     transform: scale(1.08);
 }
 
-/* HEADINGS */
-h2 {
-    color: #4384b8;
-    font-size: 1.5rem;
-    margin-top: 0;
-    margin-bottom: 18px;
-    padding-bottom: 10px;
-    border-bottom: 3px solid #e3f2fc;
-}
-
-h3 {
-    color: #526f88;
-    margin-top: 25px;
-    margin-bottom: 12px;
-}
-
-/* LISTS */
-ul {
-    padding-left: 23px;
-    margin: 12px 0 20px;
-}
-
-li {
-    margin-bottom: 12px;
-    padding-left: 4px;
-}
-
-li::marker {
-    color: #e7c34d;
-}
-
-/* TABLE DESIGN */
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
+/* DECORATIVE SECTION HEADINGS */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--blue-deep);
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 25px;
+    padding: 12px 17px;
     border-radius: 13px;
-    margin: 18px 0;
+    background: linear-gradient(100deg, #e5f4ff, #fff8dc);
+    border-left: 6px solid var(--yellow);
+    border-bottom: 2px solid #dceaf5;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(65,110,145,0.07);
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.heading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 13px;
+    background: white;
+    border: 2px solid var(--blue);
+    box-shadow: 0 3px 8px rgba(65,110,145,0.10);
+}
+
+.heading-line {
+    height: 3px;
+    width: 45px;
+    margin-left: auto;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--blue), var(--yellow));
+}
+
+/* ABOUT ME DESCRIPTION CARDS */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+    margin: 15px 0 30px;
+}
+
+.about-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 22px;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #ffffff, #f0f8ff);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--blue);
+    box-shadow: 0 5px 14px rgba(65,110,145,0.08);
+    transition: 0.3s;
+}
+
+.about-card:nth-child(2) {
+    background: linear-gradient(120deg, #ffffff, #fff9e6);
+    border-left-color: var(--yellow);
+}
+
+.about-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 18px rgba(65,110,145,0.13);
+}
+
+.about-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: white;
+    font-size: 25px;
+    box-shadow: 0 3px 10px rgba(65,110,145,0.12);
+}
+
+.about-card p {
+    margin: 0;
+    color: #43596b;
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+/* INTEREST CARDS */
+.interest-title {
+    color: var(--blue-deep);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 30px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.interest-card {
+    text-align: center;
+    padding: 24px 15px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff, #eaf6ff);
+    border: 2px solid var(--border);
+    box-shadow: 0 5px 15px rgba(65,110,145,0.09);
+    transition: 0.3s;
+}
+
+.interest-card:nth-child(2) {
+    background: linear-gradient(145deg, #ffffff, #fff8df);
+    border-color: #f5e8b7;
+}
+
+.interest-card:nth-child(3) {
+    background: linear-gradient(145deg, #ffffff, #eef8ff);
+}
+
+.interest-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 22px rgba(65,110,145,0.15);
+}
+
+.interest-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    background: white;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    font-size: 31px;
+    box-shadow: 0 4px 12px rgba(65,110,145,0.10);
+}
+
+.interest-card h3 {
+    color: var(--blue-dark);
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+}
+
+.interest-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* THINGS I LIKE */
+.facts {
+    background: linear-gradient(135deg, #fffdf4, #fff7d9);
+    border-left: 6px solid var(--yellow);
+}
+
+.facts-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.facts-list li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    margin: 0;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid #f0e6bf;
+    box-shadow: 0 4px 12px rgba(65,110,145,0.06);
+    transition: 0.3s;
+}
+
+.facts-list li:hover {
+    transform: translateY(-4px);
     background: white;
 }
 
-th, td {
+.facts-icon {
+    font-size: 25px;
+}
+
+/* PROGRAMMING LANGUAGES */
+.language-card {
+    padding: 25px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eaf6ff, #fff9e6);
     border: 1px solid var(--border);
-    padding: 14px;
-    text-align: left;
+    box-shadow: 0 5px 15px rgba(65,110,145,0.08);
 }
 
-th {
-    background: #dff1fc;
-    color: #315b83;
-}
-
-tbody tr {
-    transition: background 0.3s;
-}
-
-tbody tr:hover {
-    background: #fff8dc;
-}
-
-.interests-table th,
-.interests-table td {
+.language-card p {
     text-align: center;
-    width: 33.33%;
+    color: var(--text-muted);
+    margin: 0 0 20px;
 }
 
-.interests-table td {
-    background: #fff9e6;
+/* PROJECTS */
+.project-intro {
+    padding: 17px 20px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #eaf6ff, #fff9e6);
+    border-left: 5px solid var(--blue);
+    color: #52677a;
+}
+
+.subheading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--blue-deep);
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 12px 17px;
+    background: #f1f8ff;
+    border-radius: 12px;
+    border-left: 5px solid var(--yellow);
+    margin: 30px 0 15px;
+}
+
+.subheading span {
+    font-size: 22px;
 }
 
 /* ACTIVITY BOXES */
@@ -320,25 +517,6 @@ tbody tr:hover {
     color: #d1a600;
 }
 
-/* LINKS */
-a {
-    color: #2876a8;
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-a:hover {
-    color: #d1a600;
-    text-decoration: underline;
-}
-
-/* FACTS CARD */
-.facts {
-    background: linear-gradient(135deg, #fffdf4, #fff4c9);
-    border-left: 6px solid #ffdf78;
-}
-
 /* FOOTER */
 .footer {
     text-align: center;
@@ -349,12 +527,6 @@ a:hover {
 .footer h3 {
     margin: 0 0 10px;
     color: #315b83;
-}
-
-.footer p {
-    margin: 0;
-    font-weight: 600;
-    color: #52677a;
 }
 
 /* ANIMATION */
@@ -369,7 +541,7 @@ a:hover {
     }
 }
 
-/* MOBILE RESPONSIVE */
+/* RESPONSIVE DESIGN */
 @media (max-width: 760px) {
     body {
         padding: 18px 10px;
@@ -388,10 +560,19 @@ a:hover {
         position: relative;
         top: auto;
         right: auto;
+        transform: none;
         display: block;
-        width: 155px;
-        height: 155px;
-        margin: 0 auto 22px;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 25px;
+    }
+
+    .profile-picture:hover {
+        transform: scale(1.04);
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
     }
 
     .navbar a {
@@ -399,17 +580,28 @@ a:hover {
         font-size: 14px;
     }
 
-    th, td {
-        padding: 10px;
-        font-size: 13px;
+    .section-heading {
+        font-size: 1.35rem;
     }
 
-    .badges img {
-        height: 25px;
+    .interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facts-list {
+        grid-template-columns: 1fr;
     }
 
     .activity-grid {
         grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 17px;
+    }
+
+    .heading-line {
+        width: 25px;
     }
 }
 </style>
@@ -422,6 +614,7 @@ a:hover {
     <header class="section hero">
         <img src="Image (4).jpeg" alt="My Profile Picture" class="profile-picture">
 
+        <span class="name-decoration">✦ ✧ ✦</span>
         <h1>Jamielle Vaughn Tinio</h1>
         <h3>ITE 105 | Java Repository</h3>
 
@@ -434,72 +627,101 @@ a:hover {
     <!-- NAVIGATION -->
     <nav class="navbar">
         <a href="#about">About Me</a>
-        <a href="#facts">Facts</a>
+        <a href="#facts">Things I like</a>
         <a href="#languages">Languages</a>
         <a href="#projects">Projects</a>
     </nav>
 
     <!-- ABOUT ME -->
     <section class="section" id="about">
-        <h2>🗼 About Me</h2>
+        <h2 class="section-heading">
+            <span class="heading-icon">🗼</span>
+            About Me
+            <span class="heading-line"></span>
+        </h2>
 
-        <ul>
-            <li>I'm a person who likes to explore and travel the world, discover new places, foods, culture and traditions. And I want to know more about how life works in different parts of the world.</li>
-            <li>I like working on tasks step by step, trying different solutions, and creating projects that show what I have learned. My goal is to continue developing my programming skills and gain more experience in the IT field.</li>
-        </ul>
+        <div class="about-grid">
+            <div class="about-card">
+                <span class="about-icon">🌍</span>
+                <p>I'm a person who likes to explore and travel the world, discover new places, foods, culture and traditions. And I want to know more about how life works in different parts of the world.</p>
+            </div>
 
-        <h3>💡 My Interests</h3>
+            <div class="about-card">
+                <span class="about-icon">💻</span>
+                <p>I like working on tasks step by step, trying different solutions, and creating projects that show what I have learned. My goal is to continue developing my programming skills and gain more experience in the IT field.</p>
+            </div>
+        </div>
 
-        <div class="table-wrapper">
-            <table class="interests-table">
-                <thead>
-                    <tr>
-                        <th>🗼 Traveling</th>
-                        <th>🎧 Listening to Music</th>
-                        <th>🍪 Baking</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Exploring different parts of the world</td>
-                        <td>Listening to my favorite artist, LANY</td>
-                        <td>Baking cookies during my free time</td>
-                    </tr>
-                </tbody>
-            </table>
+        <h3 class="interest-title">💡 My Interests <span>✧</span></h3>
+
+        <div class="interest-grid">
+            <div class="interest-card">
+                <div class="interest-icon">🗼</div>
+                <h3>Traveling</h3>
+                <p>Exploring different parts of the world and discovering new places, cultures, and traditions.</p>
+            </div>
+
+            <div class="interest-card">
+                <div class="interest-icon">🎧</div>
+                <h3>Listening to Music</h3>
+                <p>Listening to my favorite artist, LANY, and enjoying music during my free time.</p>
+            </div>
+
+            <div class="interest-card">
+                <div class="interest-icon">🍪</div>
+                <h3>Baking</h3>
+                <p>Baking cookies and enjoying a little creativity in the kitchen during my free time.</p>
+            </div>
         </div>
     </section>
 
     <!-- THINGS I LIKE -->
     <section class="section facts" id="facts">
-        <h2>🌻 Things I like</h2>
-        <ul>
-            <li>🌻 Sunflowers are my favorites .</li>
-            <li>💻 I enjoy coding on CodeChum.</li>
-            <li>🎧 I enjoy listening to music during my free time.</li>
-            <li>🎬 I love watching marvel movies .</li>
+        <h2 class="section-heading">
+            <span class="heading-icon">🌻</span>
+            Things I like
+            <span class="heading-line"></span>
+        </h2>
+
+        <ul class="facts-list">
+            <li><span class="facts-icon">🌻</span> Sunflowers are my favorites.</li>
+            <li><span class="facts-icon">💻</span> I enjoy coding on CodeChum.</li>
+            <li><span class="facts-icon">🎧</span> I enjoy listening to music during my free time.</li>
+            <li><span class="facts-icon">🎬</span> I love watching Marvel movies.</li>
         </ul>
     </section>
 
     <!-- PROGRAMMING LANGUAGES -->
     <section class="section" id="languages">
-        <h2>💻 Programming Languages</h2>
+        <h2 class="section-heading">
+            <span class="heading-icon">💻</span>
+            Programming Languages
+            <span class="heading-line"></span>
+        </h2>
 
-        <div class="badges">
-            <img src="https://img.shields.io/badge/Java-8BCDF2?style=for-the-badge&logo=openjdk&logoColor=263746" alt="Java">
-            <img src="https://img.shields.io/badge/Python-FFE58A?style=for-the-badge&logo=python&logoColor=263746" alt="Python">
-            <img src="https://img.shields.io/badge/HTML_%26_CSS-FFE58A?style=for-the-badge&logo=html5&logoColor=263746" alt="HTML and CSS">
+        <div class="language-card">
+            <p>Here are some of the programming and web development languages I have explored and learned.</p>
+
+            <div class="badges">
+                <img src="https://img.shields.io/badge/Java-8BCDF2?style=for-the-badge&logo=openjdk&logoColor=263746" alt="Java">
+                <img src="https://img.shields.io/badge/Python-FFE58A?style=for-the-badge&logo=python&logoColor=263746" alt="Python">
+                <img src="https://img.shields.io/badge/HTML_%26_CSS-FFE58A?style=for-the-badge&logo=html5&logoColor=263746" alt="HTML and CSS">
+            </div>
         </div>
     </section>
 
     <!-- PROJECTS -->
     <section class="section" id="projects">
-        <h2>📁 My Projects</h2>
+        <h2 class="section-heading">
+            <span class="heading-icon">📁</span>
+            My Projects
+            <span class="heading-line"></span>
+        </h2>
 
-        <p>Here are the laboratory activities and projects I have completed throughout the semester.</p>
+        <p class="project-intro">Here are the laboratory activities and projects I have completed throughout the semester. You can click each activity box to view the corresponding file.</p>
 
         <!-- MIDTERM ACTIVITIES -->
-        <h3>MIDTERM ACTIVITIES</h3>
+        <h3 class="subheading"><span>📝</span> MIDTERM ACTIVITIES</h3>
 
         <div class="activity-grid">
             <a href="Midterm Task 1.pdf" class="activity-box">
@@ -509,7 +731,7 @@ a:hover {
                 <span class="open">Open Activity →</span>
             </a>
 
-            <a href="Midterm Task 2 pdf" class="activity-box">
+            <a href="https://github.com/tiniojamiellevaughn/OmgVon/blob/f3b7b5c44f1ebdbe8c46be52d5a3068b3ef319bd/Midterm%20Task%202.pdf" class="activity-box">
                 <span class="activity-number">ACTIVITY 02</span>
                 <h4>Midterm Lab Task #2</h4>
                 <p>View my second midterm laboratory activity.</p>
@@ -525,7 +747,7 @@ a:hover {
         </div>
 
         <!-- FINAL ACTIVITIES -->
-        <h3>FINAL ACTIVITIES</h3>
+        <h3 class="subheading"><span>⭐</span> FINAL ACTIVITIES</h3>
 
         <div class="activity-grid">
             <a href="YOUR_FINAL_TASK_1_LINK" class="activity-box">
@@ -574,7 +796,7 @@ a:hover {
 
     <!-- FOOTER -->
     <footer class="section footer">
-        <h3>Thank You for Visiting My Portfolio!</h3>
+        <h3>Thank You for Visiting My Portfolio! 🌻</h3>
     </footer>
 
 </div>
