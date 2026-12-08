@@ -3,13 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Jamielle Vaughn Tinio | ITE 105 Java Repository</title>
 
 <style>
-
-/* ===== COLOR THEME ===== */
-
 :root {
     --bg-page: #eaf5ff;
     --bg-card: #ffffff;
@@ -22,8 +18,6 @@
     --border: #dceaf5;
 }
 
-/* ===== GENERAL DESIGN ===== */
-
 * {
     box-sizing: border-box;
     scroll-behavior: smooth;
@@ -35,17 +29,13 @@ body {
     font-family: 'Segoe UI', Arial, sans-serif;
     color: var(--text-main);
     line-height: 1.7;
-
     background:
         radial-gradient(circle at 10% 10%, #fff1bd 0, transparent 25%),
         radial-gradient(circle at 90% 30%, #c5e9ff 0, transparent 28%),
         radial-gradient(circle at 15% 85%, #d7efff 0, transparent 25%),
         linear-gradient(135deg, #edf7ff, #fff9e9, #e4f3ff);
-
     background-attachment: fixed;
 }
-
-/* ===== FLOATING DECORATIONS ===== */
 
 body::before,
 body::after {
@@ -72,15 +62,12 @@ body::after {
     left: -70px;
 }
 
-/* ===== MAIN CONTAINER ===== */
-
 .container {
     max-width: 900px;
     margin: auto;
 }
 
-/* ===== NAVIGATION ===== */
-
+/* NAVIGATION */
 .navbar {
     background: rgba(255,255,255,0.85);
     backdrop-filter: blur(10px);
@@ -106,8 +93,7 @@ body::after {
     transform: translateY(-3px);
 }
 
-/* ===== SECTIONS / CARDS ===== */
-
+/* SECTIONS */
 .section {
     position: relative;
     background: rgba(255,255,255,0.94);
@@ -115,10 +101,9 @@ body::after {
     border-radius: 22px;
     padding: 32px;
     margin-bottom: 28px;
-
     box-shadow: 0 8px 25px rgba(65,110,145,0.10);
-
     transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeIn 0.8s ease both;
 }
 
 .section:hover {
@@ -126,16 +111,13 @@ body::after {
     box-shadow: 0 13px 30px rgba(65,110,145,0.16);
 }
 
-/* ===== HEADER / HERO ===== */
-
+/* HEADER */
 .hero {
     text-align: center;
-    padding: 65px 25px;
+    padding: 75px 220px 65px 25px;
     position: relative;
-
-    background:
-        linear-gradient(135deg, #c8eaff, #eaf7ff, #fff0b8);
-
+    min-height: 270px;
+    background: linear-gradient(135deg, #c8eaff, #eaf7ff, #fff0b8);
     border: 2px solid white;
     overflow: hidden;
 }
@@ -146,7 +128,7 @@ body::after {
     top: 18px;
     left: 30px;
     font-size: 35px;
-    color: #ffffff;
+    color: white;
 }
 
 .hero::after {
@@ -172,41 +154,23 @@ body::after {
     font-weight: 500;
 }
 
-
-/* ===== PROFILE PICTURE ===== */
-
+/* BIGGER PROFILE PICTURE */
 .profile-picture {
     position: absolute;
-    top: 20px;
+    top: 25px;
     right: 25px;
-    width: 140px;
-    height: 140px;
+    width: 190px;
+    height: 190px;
     object-fit: cover;
+    object-position: center;
     border-radius: 50%;
-    border: 5px solid white;
-    outline: 3px solid #ffe58a;
-    box-shadow: 0 5px 15px rgba(65,110,145,0.18);
+    border: 6px solid white;
+    outline: 4px solid #ffe58a;
+    box-shadow: 0 6px 20px rgba(65,110,145,0.25);
     z-index: 2;
 }
 
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 600px) {
-
-    .profile-picture {
-        position: relative;
-        top: auto;
-        right: auto;
-        display: block;
-        margin: 0 auto 20px;
-        width: 115px;
-        height: 115px;
-    }
-
-}
-
-/* ===== BADGES ===== */
-
+/* BADGES */
 .badges {
     display: flex;
     flex-wrap: wrap;
@@ -223,8 +187,7 @@ body::after {
     transform: scale(1.08);
 }
 
-/* ===== HEADINGS ===== */
-
+/* HEADINGS */
 h2 {
     color: #4384b8;
     font-size: 1.5rem;
@@ -240,8 +203,7 @@ h3 {
     margin-bottom: 12px;
 }
 
-/* ===== LISTS ===== */
-
+/* LISTS */
 ul {
     padding-left: 23px;
     margin: 12px 0 20px;
@@ -256,8 +218,7 @@ li::marker {
     color: #e7c34d;
 }
 
-/* ===== TABLE DESIGN ===== */
-
+/* TABLE DESIGN */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -300,13 +261,7 @@ tbody tr:hover {
     background: #fff9e6;
 }
 
-.center-col {
-    text-align: center;
-    width: 70px;
-}
-
-/* ===== MIDTERM ACTIVITY BOXES ===== */
-
+/* ACTIVITY BOXES */
 .activity-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -365,8 +320,7 @@ tbody tr:hover {
     color: #d1a600;
 }
 
-/* ===== LINKS ===== */
-
+/* LINKS */
 a {
     color: #2876a8;
     font-weight: 600;
@@ -379,15 +333,13 @@ a:hover {
     text-decoration: underline;
 }
 
-/* ===== FACTS CARD ===== */
-
+/* FACTS CARD */
 .facts {
     background: linear-gradient(135deg, #fffdf4, #fff4c9);
     border-left: 6px solid #ffdf78;
 }
 
-/* ===== FOOTER ===== */
-
+/* FOOTER */
 .footer {
     text-align: center;
     background: linear-gradient(135deg, #c9eaff, #fff0b8);
@@ -405,28 +357,20 @@ a:hover {
     color: #52677a;
 }
 
-/* ===== SCROLL ANIMATION ===== */
-
+/* ANIMATION */
 @keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-.section {
-    animation: fadeIn 0.8s ease both;
-}
-
-/* ===== MOBILE RESPONSIVE ===== */
-
-@media (max-width: 600px) {
-
+/* MOBILE RESPONSIVE */
+@media (max-width: 760px) {
     body {
         padding: 18px 10px;
     }
@@ -436,7 +380,8 @@ a:hover {
     }
 
     .hero {
-        padding: 45px 15px;
+        padding: 35px 15px;
+        min-height: auto;
     }
 
     .profile-picture {
@@ -444,9 +389,9 @@ a:hover {
         top: auto;
         right: auto;
         display: block;
-        margin: 0 auto 20px;
-        width: 100px;
-        height: 100px;
+        width: 155px;
+        height: 155px;
+        margin: 0 auto 22px;
     }
 
     .navbar a {
@@ -467,281 +412,171 @@ a:hover {
         grid-template-columns: 1fr;
     }
 }
-
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
     <!-- HEADER -->
-
     <header class="section hero">
-
-        <!-- PROFILE PICTURE -->
-        <img src="Image (4).jpeg"
-             alt="My Profile Picture"
-             class="profile-picture">
+        <img src="Image (4).jpeg" alt="My Profile Picture" class="profile-picture">
 
         <h1>Jamielle Vaughn Tinio</h1>
-
         <h3>ITE 105 | Java Repository</h3>
 
         <div class="badges">
-
-            <img
-            src="https://img.shields.io/badge/LEARNING%20JAVA%20IN%20NU%20CLARK-8BCDF2?style=for-the-badge&labelColor=FFF1B8&logo=java&logoColor=263746"
-            alt="Learning Java in NU Clark">
-
-            <img
-            src="https://img.shields.io/badge/BSIT_STUDENT-FFE58A?style=for-the-badge&labelColor=8BCDF2&color=FFE58A"
-            alt="BSIT Student">
-
+            <img src="https://img.shields.io/badge/LEARNING%20JAVA%20IN%20NU%20CLARK-8BCDF2?style=for-the-badge&labelColor=FFF1B8&logo=java&logoColor=263746" alt="Learning Java in NU Clark">
+            <img src="https://img.shields.io/badge/BSIT_STUDENT-FFE58A?style=for-the-badge&labelColor=8BCDF2&color=FFE58A" alt="BSIT Student">
         </div>
-
     </header>
 
     <!-- NAVIGATION -->
-
     <nav class="navbar">
-
         <a href="#about">About Me</a>
         <a href="#facts">Facts</a>
         <a href="#languages">Languages</a>
         <a href="#projects">Projects</a>
-
     </nav>
 
     <!-- ABOUT ME -->
-
     <section class="section" id="about">
-
         <h2>🗼 About Me</h2>
 
         <ul>
-
-            <li>
-            - I'm a person who likes to explore and travel the world,
-            discover new places, foods, culture and traditions.
-            And I want to know more about how life works in different
-            parts of the world.
-            </li>
-
-            <li>
-            - I like working on tasks step by step, trying different
-            solutions, and creating projects that show what I have
-            learned. My goal is to continue developing my programming
-            skills and gain more experience in the IT field.
-            </li>
-
+            <li>I'm a person who likes to explore and travel the world, discover new places, foods, culture and traditions. And I want to know more about how life works in different parts of the world.</li>
+            <li>I like working on tasks step by step, trying different solutions, and creating projects that show what I have learned. My goal is to continue developing my programming skills and gain more experience in the IT field.</li>
         </ul>
 
         <h3>💡 My Interests</h3>
 
         <div class="table-wrapper">
-
-        <table class="interests-table">
-
-            <thead>
-                <tr>
-                    <th>🗼 Traveling</th>
-                    <th>🎧 Listening to Music</th>
-                    <th>🍪 Baking</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td>Exploring different parts of the world</td>
-                    <td>Listening to my favorite artist, LANY</td>
-                    <td>Baking cookies during my free time</td>
-                </tr>
-            </tbody>
-
-        </table>
-
+            <table class="interests-table">
+                <thead>
+                    <tr>
+                        <th>🗼 Traveling</th>
+                        <th>🎧 Listening to Music</th>
+                        <th>🍪 Baking</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Exploring different parts of the world</td>
+                        <td>Listening to my favorite artist, LANY</td>
+                        <td>Baking cookies during my free time</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-
     </section>
 
     <!-- THINGS I LIKE -->
-
     <section class="section facts" id="facts">
-
-        <h2>🌻Things I like</h2>
-
+        <h2>🌻 Things I like</h2>
         <ul>
-
             <li>🌻 .</li>
-
             <li>💻 .</li>
-
             <li>🎧 I enjoy listening to music during my free time.</li>
-
             <li>🌱 .</li>
-
         </ul>
-
     </section>
 
     <!-- PROGRAMMING LANGUAGES -->
-
     <section class="section" id="languages">
-
         <h2>💻 Programming Languages</h2>
 
         <div class="badges">
-
-            <img
-            src="https://img.shields.io/badge/Java-8BCDF2?style=for-the-badge&logo=openjdk&logoColor=263746"
-            alt="Java">
-
-            <img
-            src="https://img.shields.io/badge/Python-FFE58A?style=for-the-badge&logo=python&logoColor=263746"
-            alt="Python">
-
-            <img
-            src="https://img.shields.io/badge/HTML_%26_CSS-FFE58A?style=for-the-badge&logo=html5&logoColor=263746"
-            alt="HTML and CSS">
-
+            <img src="https://img.shields.io/badge/Java-8BCDF2?style=for-the-badge&logo=openjdk&logoColor=263746" alt="Java">
+            <img src="https://img.shields.io/badge/Python-FFE58A?style=for-the-badge&logo=python&logoColor=263746" alt="Python">
+            <img src="https://img.shields.io/badge/HTML_%26_CSS-FFE58A?style=for-the-badge&logo=html5&logoColor=263746" alt="HTML and CSS">
         </div>
-
     </section>
 
     <!-- PROJECTS -->
-
     <section class="section" id="projects">
-
         <h2>📁 My Projects</h2>
 
-        <p>
-        Here are the laboratory activities and projects I have
-        completed throughout the semester.
-        </p>
+        <p>Here are the laboratory activities and projects I have completed throughout the semester.</p>
 
         <!-- MIDTERM ACTIVITIES -->
-
         <h3>MIDTERM ACTIVITIES</h3>
 
         <div class="activity-grid">
-
-            <!-- ACTIVITY 1 -->
-
             <a href="Midterm Task 1.pdf" class="activity-box">
-
                 <span class="activity-number">ACTIVITY 01</span>
-
                 <h4>Midterm Lab Task #1</h4>
-
                 <p>View my first midterm laboratory activity.</p>
-
                 <span class="open">Open Activity →</span>
-
             </a>
 
-            <!-- ACTIVITY 2 -->
-
-            <a href="https://github.com/tiniojamiellevaughn/OmgVon/blob/f3b7b5c44f1ebdbe8c46be52d5a3068b3ef319bd/Midterm%20Task%202.pdf"
-               class="activity-box">
-
+            <a href="https://github.com/tiniojamiellevaughn/OmgVon/blob/f3b7b5c44f1ebdbe8c46be52d5a3068b3ef319bd/Midterm%20Task%202.pdf" class="activity-box">
                 <span class="activity-number">ACTIVITY 02</span>
-
                 <h4>Midterm Lab Task #2</h4>
-
                 <p>View my second midterm laboratory activity.</p>
-
                 <span class="open">Open Activity →</span>
-
             </a>
-
-            <!-- ACTIVITY 3 -->
 
             <a href="YOUR_MIDTERM_TASK_3_LINK" class="activity-box">
-
                 <span class="activity-number">ACTIVITY 03</span>
-
                 <h4>Midterm Lab Task #3</h4>
-
                 <p>View my third midterm laboratory activity.</p>
-
                 <span class="open">Open Activity →</span>
-
             </a>
-
         </div>
 
         <!-- FINAL ACTIVITIES -->
-
         <h3>FINAL ACTIVITIES</h3>
 
-        <div class="table-wrapper">
+        <div class="activity-grid">
+            <a href="YOUR_FINAL_TASK_1_LINK" class="activity-box">
+                <span class="activity-number">ACTIVITY 01</span>
+                <h4>Final Lab Task #1</h4>
+                <p>View my first final laboratory activity.</p>
+                <span class="open">Open Activity →</span>
+            </a>
 
-        <table>
+            <a href="YOUR_FINAL_TASK_2_LINK" class="activity-box">
+                <span class="activity-number">ACTIVITY 02</span>
+                <h4>Final Lab Task #2</h4>
+                <p>View my second final laboratory activity.</p>
+                <span class="open">Open Activity →</span>
+            </a>
 
-            <thead>
-                <tr>
-                    <th class="center-col">No.</th>
-                    <th>Laboratory Task</th>
-                    <th>Description / Topic</th>
-                </tr>
-            </thead>
+            <a href="YOUR_FINAL_TASK_3_LINK" class="activity-box">
+                <span class="activity-number">ACTIVITY 03</span>
+                <h4>Final Lab Task #3</h4>
+                <p>View my third final laboratory activity.</p>
+                <span class="open">Open Activity →</span>
+            </a>
 
-            <tbody>
+            <a href="YOUR_FINAL_TASK_4_LINK" class="activity-box">
+                <span class="activity-number">ACTIVITY 04</span>
+                <h4>Final Lab Task #4</h4>
+                <p>View my fourth final laboratory activity.</p>
+                <span class="open">Open Activity →</span>
+            </a>
 
-                <tr>
-                    <td class="center-col">01</td>
-                    <td><a href="YOUR_FINAL_TASK_1_LINK">Final Lab Task #1</a></td>
-                    <td>.</td>
-                </tr>
+            <a href="YOUR_FINAL_TASK_5_LINK" class="activity-box">
+                <span class="activity-number">ACTIVITY 05</span>
+                <h4>Final Lab Task #5</h4>
+                <p>View my fifth final laboratory activity.</p>
+                <span class="open">Open Activity →</span>
+            </a>
 
-                <tr>
-                    <td class="center-col">02</td>
-                    <td><a href="YOUR_FINAL_TASK_2_LINK">Final Lab Task #2</a></td>
-                    <td>.</td>
-                </tr>
-
-                <tr>
-                    <td class="center-col">03</td>
-                    <td><a href="YOUR_FINAL_TASK_3_LINK">Final Lab Task #3</a></td>
-                    <td>.</td>
-                </tr>
-
-                <tr>
-                    <td class="center-col">04</td>
-                    <td><a href="YOUR_FINAL_TASK_4_LINK">Final Lab Task #4</a></td>
-                    <td>.</td>
-                </tr>
-
-                <tr>
-                    <td class="center-col">05</td>
-                    <td><a href="YOUR_FINAL_TASK_5_LINK">Final Lab Task #5</a></td>
-                    <td>.</td>
-                </tr>
-
-                <tr>
-                    <td class="center-col">06</td>
-                    <td><a href="YOUR_FINAL_TASK_6_LINK">Final Lab Task #6</a></td>
-                    <td>.</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
+            <a href="YOUR_FINAL_TASK_6_LINK" class="activity-box">
+                <span class="activity-number">ACTIVITY 06</span>
+                <h4>Final Lab Task #6</h4>
+                <p>View my sixth final laboratory activity.</p>
+                <span class="open">Open Activity →</span>
+            </a>
         </div>
-
     </section>
 
     <!-- FOOTER -->
-
     <footer class="section footer">
-
         <h3>Thank You for Visiting My Portfolio!</h3>
-
     </footer>
 
 </div>
-
 </body>
 </html>
