@@ -1,11 +1,11 @@
 # Jamielle Vaughn Tinio | ITE 105
 ***BSIT | NU Clark***
-# 💻 This is my Official Java Projects Repository
+# This is my Official Java Projects Repository
 ***Programming Language: Java***
 
 ---
 
-## 🛠️ Tools in Technologies 
+## Tools I Use in Technologies 
 - Java
 - GitHub
 - CodeChum
@@ -13,7 +13,7 @@
 
 ---
 
-## 📚 Activities Acomplished 
+## Activities Acomplished 
 
 ### Midterm Activities
 - Midterm Lab Task 1 - 2 Dimensional Arrays
