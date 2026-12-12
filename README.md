@@ -1,5 +1,5 @@
 # Jamielle Vaughn Tinio | ITE 105
-***BSIT | NU Clark***
+***BSIT at NU Clark***
 # This is my Official Java Projects Repository
 ***Programming Language: Java***
 
