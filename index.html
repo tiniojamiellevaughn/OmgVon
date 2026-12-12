@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +7,6 @@
 
 <style>
 :root {
-    --bg-page: #eaf5ff;
-    --bg-card: #ffffff;
     --blue: #a9dcf7;
     --blue-dark: #4384b8;
     --blue-deep: #315b83;
@@ -36,9 +33,12 @@ body {
         radial-gradient(circle at 90% 30%, #c5e9ff 0, transparent 28%),
         radial-gradient(circle at 15% 85%, #d7efff 0, transparent 25%),
         linear-gradient(135deg, #edf7ff, #fff9e9, #e4f3ff);
+    background-size: 300% 300%;
     background-attachment: fixed;
+    animation: backgroundFlow 18s ease-in-out infinite;
 }
 
+/* FLOATING BACKGROUND DECORATIONS */
 body::before,
 body::after {
     content: "";
@@ -46,6 +46,7 @@ body::after {
     border-radius: 50%;
     z-index: -1;
     pointer-events: none;
+    filter: blur(2px);
 }
 
 body::before {
@@ -54,6 +55,7 @@ body::before {
     background: rgba(255, 229, 138, 0.35);
     top: 10%;
     right: -90px;
+    animation: floatGlow 12s ease-in-out infinite alternate;
 }
 
 body::after {
@@ -62,6 +64,7 @@ body::after {
     background: rgba(139, 205, 242, 0.3);
     bottom: 5%;
     left: -70px;
+    animation: floatGlow 15s ease-in-out infinite alternate-reverse;
 }
 
 .container {
@@ -71,35 +74,63 @@ body::after {
 
 /* NAVIGATION */
 .navbar {
-    background: rgba(255,255,255,0.88);
-    backdrop-filter: blur(10px);
-    padding: 14px;
+    background: rgba(255,255,255,0.90);
+    backdrop-filter: blur(12px);
+    padding: 18px 15px;
     border-radius: 30px;
     text-align: center;
     margin-bottom: 25px;
-    border: 1px solid white;
-    box-shadow: 0 5px 18px rgba(70,120,160,0.10);
+    border: 2px solid white;
+    box-shadow: 0 6px 20px rgba(70,120,160,0.13);
 }
 
 .navbar a {
     display: inline-block;
-    margin: 5px 15px;
-    color: var(--blue-dark);
+    margin: 6px 15px;
+    padding: 9px 15px;
+    color: #315b83;
     text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-shadow: 1px 2px 2px rgba(67,132,184,0.12);
+    border-radius: 15px;
+    position: relative;
+    transition: all 0.3s ease;
 }
 
 .navbar a:hover {
-    color: #d5a900;
-    transform: translateY(-3px);
+    color: #c49a00;
+    background: linear-gradient(120deg, #eaf6ff, #fff8dc);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 5px 12px rgba(65,110,145,0.12);
+}
+
+/* Small decorative underline */
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 4px;
+    left: 50%;
+    background: linear-gradient(90deg, #a9dcf7, #ffe58a);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar a:hover::after {
+    width: 65%;
 }
 
 /* GENERAL SECTIONS */
 .section {
     position: relative;
     background: rgba(255,255,255,0.95);
-    border: 1px solid rgba(255,255,255,0.95);
+    border: 1px solid white;
     border-radius: 24px;
     padding: 35px;
     margin-bottom: 28px;
@@ -146,13 +177,11 @@ body::after {
     color: #e8c54c;
 }
 
-/* NAME DESIGN */
 .hero h1 {
     position: relative;
     font-size: clamp(2.2rem, 5vw, 3.5rem);
     font-weight: 900;
     line-height: 1.15;
-    color: var(--blue-deep);
     background: linear-gradient(120deg, #315b83, #4384b8, #d1a600);
     -webkit-background-clip: text;
     background-clip: text;
@@ -235,7 +264,7 @@ body::after {
     border-radius: 13px;
     background: linear-gradient(100deg, #e5f4ff, #fff8dc);
     border-left: 6px solid var(--yellow);
-    border-bottom: 2px solid #dceaf5;
+    border-bottom: 2px solid var(--border);
     letter-spacing: 0.5px;
     box-shadow: 0 4px 12px rgba(65,110,145,0.07);
 }
@@ -261,7 +290,7 @@ body::after {
     background: linear-gradient(90deg, var(--blue), var(--yellow));
 }
 
-/* GITHUB SECTION */
+/* GITHUB */
 .github-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -276,26 +305,24 @@ body::after {
     min-height: 205px;
     padding: 24px;
     border-radius: 17px;
-    background: linear-gradient(135deg, #ffffff, #eaf6ff);
+    background: linear-gradient(135deg, white, #eaf6ff);
     border: 2px solid var(--border);
     border-left: 6px solid var(--blue);
     color: var(--text-main);
     text-decoration: none;
     box-shadow: 0 5px 15px rgba(65,110,145,0.10);
-    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    transition: 0.3s;
 }
 
 .github-box:nth-child(2) {
-    background: linear-gradient(135deg, #ffffff, var(--yellow-light));
+    background: linear-gradient(135deg, white, var(--yellow-light));
     border-left-color: var(--yellow);
 }
 
 .github-box:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 25px rgba(65,110,145,0.18);
-    background: linear-gradient(135deg, #ffffff, #eaf5ff);
-    color: var(--text-main);
-    text-decoration: none;
+    background: linear-gradient(135deg, white, #eaf5ff);
 }
 
 .github-label {
@@ -304,7 +331,7 @@ body::after {
     margin-bottom: 13px;
     border-radius: 20px;
     background: var(--blue);
-    color: #315b83;
+    color: var(--blue-deep);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.5px;
@@ -314,7 +341,6 @@ body::after {
     margin: 0 0 8px;
     color: var(--blue-dark);
     font-size: 1.25rem;
-    font-weight: 800;
 }
 
 .github-box p {
@@ -330,7 +356,6 @@ body::after {
     font-weight: 800;
 }
 
-/* GITHUB FONT DESIGN */
 .github-title {
     display: inline-block;
     font-weight: 900;
@@ -339,7 +364,6 @@ body::after {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 3px 12px rgba(67,132,184,0.12);
 }
 
 /* ABOUT ME */
@@ -356,7 +380,7 @@ body::after {
     gap: 17px;
     padding: 22px;
     border-radius: 17px;
-    background: linear-gradient(120deg, #ffffff, #f0f8ff);
+    background: linear-gradient(120deg, white, #f0f8ff);
     border: 1px solid var(--border);
     border-left: 6px solid var(--blue);
     box-shadow: 0 5px 14px rgba(65,110,145,0.08);
@@ -364,7 +388,7 @@ body::after {
 }
 
 .about-card:nth-child(2) {
-    background: linear-gradient(120deg, #ffffff, #fff9e6);
+    background: linear-gradient(120deg, white, #fff9e6);
     border-left-color: var(--yellow);
 }
 
@@ -392,7 +416,7 @@ body::after {
     line-height: 1.8;
 }
 
-/* INTEREST CARDS */
+/* MY INTERESTS */
 .interest-title {
     color: var(--blue-deep);
     font-size: 1.3rem;
@@ -413,19 +437,19 @@ body::after {
     text-align: center;
     padding: 24px 15px;
     border-radius: 18px;
-    background: linear-gradient(145deg, #ffffff, #eaf6ff);
+    background: linear-gradient(145deg, white, #eaf6ff);
     border: 2px solid var(--border);
     box-shadow: 0 5px 15px rgba(65,110,145,0.09);
     transition: 0.3s;
 }
 
 .interest-card:nth-child(2) {
-    background: linear-gradient(145deg, #ffffff, #fff8df);
+    background: linear-gradient(145deg, white, #fff8df);
     border-color: #f5e8b7;
 }
 
 .interest-card:nth-child(3) {
-    background: linear-gradient(145deg, #ffffff, #eef8ff);
+    background: linear-gradient(145deg, white, #eef8ff);
 }
 
 .interest-card:hover {
@@ -460,37 +484,43 @@ body::after {
     margin: 0;
 }
 
-/* THINGS I LIKE */
-.facts {
-    background: linear-gradient(135deg, #fffdf4, #fff7d9);
-    border-left: 6px solid var(--yellow);
-}
-
-.facts-list {
+/* FOUR EXTRA INTEREST BOXES */
+.interest-extra-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
+    margin-top: 20px;
 }
 
-.facts-list li {
+.interest-extra-card {
     display: flex;
     align-items: center;
     gap: 13px;
+    min-height: 82px;
     padding: 17px;
-    margin: 0;
     border-radius: 14px;
-    background: rgba(255,255,255,0.8);
+    background: linear-gradient(120deg, white, #fff9e6);
     border: 1px solid #f0e6bf;
+    border-left: 5px solid var(--yellow);
     box-shadow: 0 4px 12px rgba(65,110,145,0.06);
     transition: 0.3s;
 }
 
-.facts-list li:hover {
+.interest-extra-card:nth-child(even) {
+    background: linear-gradient(120deg, white, #f0f8ff);
+    border-color: var(--border);
+    border-left-color: var(--blue);
+}
+
+.interest-extra-card:hover {
     transform: translateY(-4px);
-    background: white;
+    box-shadow: 0 8px 18px rgba(65,110,145,0.13);
+}
+
+.interest-extra-card p {
+    margin: 0;
+    color: #43596b;
+    font-size: 0.98rem;
 }
 
 .facts-icon {
@@ -550,7 +580,7 @@ body::after {
 
 .activity-box {
     display: block;
-    background: linear-gradient(135deg, #ffffff, var(--yellow-light));
+    background: linear-gradient(135deg, white, var(--yellow-light));
     border: 2px solid var(--border);
     border-left: 6px solid var(--yellow);
     border-radius: 16px;
@@ -558,22 +588,20 @@ body::after {
     color: var(--text-main);
     text-decoration: none;
     box-shadow: 0 5px 15px rgba(65,110,145,0.10);
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    transition: 0.3s;
 }
 
 .activity-box:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 25px rgba(65,110,145,0.18);
     border-left-color: var(--blue-dark);
-    background: linear-gradient(135deg, #ffffff, #eaf5ff);
-    color: var(--text-main);
-    text-decoration: none;
+    background: linear-gradient(135deg, white, #eaf5ff);
 }
 
 .activity-number {
     display: inline-block;
     background: var(--blue);
-    color: #315b83;
+    color: var(--blue-deep);
     font-size: 13px;
     font-weight: bold;
     padding: 5px 13px;
@@ -611,7 +639,31 @@ body::after {
     color: #315b83;
 }
 
-/* ANIMATION */
+/* ANIMATIONS */
+@keyframes backgroundFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes floatGlow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(-35px, 30px) scale(1.12);
+    }
+    100% {
+        transform: translate(20px, -25px) scale(0.95);
+    }
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -666,18 +718,9 @@ body::after {
         font-size: 1.35rem;
     }
 
-    .interest-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .github-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .facts-list {
-        grid-template-columns: 1fr;
-    }
-
+    .interest-grid,
+    .github-grid,
+    .interest-extra-grid,
     .activity-grid {
         grid-template-columns: 1fr;
     }
@@ -690,6 +733,16 @@ body::after {
         width: 25px;
     }
 }
+
+/* ACCESSIBILITY: REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
 
@@ -700,13 +753,12 @@ body::after {
     <header class="section hero">
         <img src="Image (4).jpeg" alt="My Profile Picture" class="profile-picture">
 
-        <span class="name-decoration">✦ ✧ ✦</span>
         <h1>Jamielle Vaughn Tinio</h1>
-        <h3>ITE 105 | Java Repository</h3>
 
         <div class="badges">
-            <img src="https://img.shields.io/badge/LEARNING%20JAVA%20IN%20NU%20CLARK-8BCDF2?style=for-the-badge&labelColor=FFF1B8&logo=java&logoColor=263746" alt="Learning Java in NU Clark">
+            <img src="https://img.shields.io/badge/LEARNING%20JAVA%20IN%20NU%20CLARK-8BCDF2?style=for-the-badge&labelColor=FFF1B8&logo=java&logoColor=263746" alt="ITE 105">
             <img src="https://img.shields.io/badge/BSIT_STUDENT-FFE58A?style=for-the-badge&labelColor=8BCDF2&color=FFE58A" alt="BSIT Student">
+             <img src="https://img.shields.io/badge/LEARNING%20JAVA%20IN%20NU%20CLARK-8BCDF2?style=for-the-badge&labelColor=FFF1B8&logo=java&logoColor=263746" alt="Learning Java in NU Clark">
         </div>
     </header>
 
@@ -714,7 +766,7 @@ body::after {
     <nav class="navbar">
         <a href="#github">GitHub</a>
         <a href="#about">About Me</a>
-        <a href="#facts">Things I like</a>
+        <a href="#about">My Interests</a>
         <a href="#languages">Languages</a>
         <a href="#projects">Projects</a>
     </nav>
@@ -722,7 +774,7 @@ body::after {
     <!-- GITHUB -->
     <section class="section" id="github">
         <h2 class="section-heading">
-            <span class="heading-icon">🐙</span>
+            <span class="heading-icon"></span>
             <span class="github-title">GitHub</span>
             <span class="heading-line"></span>
         </h2>
@@ -736,7 +788,7 @@ body::after {
 
                 <span class="github-label">MY PROFILE</span>
                 <h3>GitHub Overview</h3>
-                <p>Visit my GitHub profile to see my overview, activity, and the projects I have shared.</p>
+                <p>Visit my GitHub profile to see my overview.</p>
                 <span class="github-open">View GitHub Profile →</span>
             </a>
 
@@ -747,7 +799,7 @@ body::after {
 
                 <span class="github-label">MY REPOSITORY</span>
                 <h3>Java Repository</h3>
-                <p>Explore my repository and view the Java activities and files I have uploaded.</p>
+                <p>Explore my repository and view my Java activities.</p>
                 <span class="github-open">View Repository →</span>
             </a>
 
@@ -763,6 +815,7 @@ body::after {
         </h2>
 
         <div class="about-grid">
+
             <div class="about-card">
                 <span class="about-icon">🌍</span>
                 <p>I'm a person who likes to explore and travel the world, discover new places, foods, culture and traditions. And I want to know more about how life works in different parts of the world.</p>
@@ -772,11 +825,13 @@ body::after {
                 <span class="about-icon">💻</span>
                 <p>I like working on tasks step by step, trying different solutions, and creating projects that show what I have learned. My goal is to continue developing my programming skills and gain more experience in the IT field.</p>
             </div>
+
         </div>
 
         <h3 class="interest-title">💡 My Interests <span>✧</span></h3>
 
         <div class="interest-grid">
+
             <div class="interest-card">
                 <div class="interest-icon">🗼</div>
                 <h3>Traveling</h3>
@@ -794,23 +849,33 @@ body::after {
                 <h3>Baking</h3>
                 <p>Baking cookies and enjoying a little creativity in the kitchen during my free time.</p>
             </div>
+
         </div>
-    </section>
 
-    <!-- THINGS I LIKE -->
-    <section class="section facts" id="facts">
-        <h2 class="section-heading">
-            <span class="heading-icon">🌻</span>
-            Things I like
-            <span class="heading-line"></span>
-        </h2>
+        <!-- FOUR EXTRA BOXES -->
+        <div class="interest-extra-grid">
 
-        <ul class="facts-list">
-            <li><span class="facts-icon">🌻</span> Sunflowers are my favorites.</li>
-            <li><span class="facts-icon">💻</span> I enjoy coding on CodeChum.</li>
-            <li><span class="facts-icon">🎧</span> I enjoy listening to music during my free time.</li>
-            <li><span class="facts-icon">🎬</span> I love watching Marvel movies.</li>
-        </ul>
+            <div class="interest-extra-card">
+                <span class="facts-icon">🌻</span>
+                <p>Sunflowers are my favorites.</p>
+            </div>
+
+            <div class="interest-extra-card">
+                <span class="facts-icon">💻</span>
+                <p>I enjoy coding on CodeChum.</p>
+            </div>
+
+            <div class="interest-extra-card">
+                <span class="facts-icon">🎧</span>
+                <p>I enjoy listening to music during my free time.</p>
+            </div>
+
+            <div class="interest-extra-card">
+                <span class="facts-icon">🎬</span>
+                <p>I love watching Marvel movies.</p>
+            </div>
+
+        </div>
     </section>
 
     <!-- PROGRAMMING LANGUAGES -->
@@ -843,9 +908,10 @@ body::after {
         <p class="project-intro">Here are the laboratory activities and projects I have completed throughout the semester. You can click each activity box to view the corresponding file.</p>
 
         <!-- MIDTERM ACTIVITIES -->
-        <h3 class="subheading"><span>📝</span> MIDTERM ACTIVITIES</h3>
+        <h3 class="subheading"><span></span> MIDTERM ACTIVITIES</h3>
 
         <div class="activity-grid">
+
             <a href="Midterm Task 1.pdf" class="activity-box">
                 <span class="activity-number">ACTIVITY 01</span>
                 <h4>Midterm Lab Task #1</h4>
@@ -866,12 +932,14 @@ body::after {
                 <p>View my third midterm laboratory activity.</p>
                 <span class="open">Open Activity →</span>
             </a>
+
         </div>
 
         <!-- FINAL ACTIVITIES -->
-        <h3 class="subheading"><span>⭐</span> FINAL ACTIVITIES</h3>
+        <h3 class="subheading"><span></span> FINAL ACTIVITIES</h3>
 
         <div class="activity-grid">
+
             <a href="YOUR_FINAL_TASK_1_LINK" class="activity-box">
                 <span class="activity-number">ACTIVITY 01</span>
                 <h4>Final Lab Task #1</h4>
@@ -892,14 +960,16 @@ body::after {
                 <p>View my third final laboratory activity.</p>
                 <span class="open">Open Activity →</span>
             </a>
+
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer class="section footer">
-        <h3>Thank You for Visiting My Portfolio! 🌻</h3>
+        <h3>Thank You for Visiting My Portfolio! </h3>
     </footer>
 
 </div>
 </body>
+</html>
 </html>
