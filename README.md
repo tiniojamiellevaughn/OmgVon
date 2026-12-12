@@ -1,11 +1,10 @@
 # Jamielle Vaughn Tinio | ITE 105
 ***BSIT at NU Clark***
 # This is my Official Java Projects Repository
-***Programming Language: Java***
 
 ---
 
-## Tools I Use in Technologies 
+## Tools & Technologies 
 - Java
 - GitHub
 - CodeChum
