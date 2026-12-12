@@ -2,8 +2,6 @@
 ***BSIT at NU Clark***
 # This is my Official Java Projects Repository
 
----
-
 ## Tools & Technologies 
 - Java
 - GitHub
